@@ -1,0 +1,21 @@
+User-agent: *
+Allow: /
+
+# Search & AI Answer Engine Crawlers
+User-agent: Googlebot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+Sitemap: https://www.olymplatino.cz/sitemap.xml
+# AI-readable studio summary: https://www.olymplatino.cz/llms.txt

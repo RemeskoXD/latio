@@ -1,0 +1,387 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user account profile containing personal contact information and role for Olymp Latino members.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID matching the document ID."
+        },
+        "firstName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "User first name."
+        },
+        "lastName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "User last name."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 160,
+          "description": "User email address."
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 40,
+          "description": "User contact phone number."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["user", "admin"],
+          "description": "Account role; self-registration always assigns user."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of profile creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last profile update."
+        }
+      },
+      "required": ["uid", "firstName", "lastName", "email", "phone", "role", "createdAt", "updatedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Trusted administrator grant record keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "createdAt"]
+    },
+    "Course": {
+      "title": "Course",
+      "description": "Dance course or special event managed by Olymp Latino administrators and displayed publicly on the website.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "slug": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 128
+        },
+        "city": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "navLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 140
+        },
+        "category": {
+          "type": "string",
+          "enum": ["kurz", "special"]
+        },
+        "seasonLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "subtitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "venueName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "venueAddress": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 220
+        },
+        "dayOfWeek": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "timeRange": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "scheduleSummary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "dayAndTime": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "durationNote": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "startDate": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "availability": {
+          "type": "string",
+          "enum": ["few-spots", "open", "full", "archive"]
+        },
+        "availabilityLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "capacity": {
+          "type": "number"
+        },
+        "priceCzk": {
+          "type": "number"
+        },
+        "priceLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "priceAmount": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "bankAccount": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 60
+        },
+        "bankNote": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 500
+        },
+        "qrImage": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 300
+        },
+        "heroImage": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 300
+        },
+        "registrationUrl": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 400
+        },
+        "capacityWarning": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 300
+        },
+        "isPublished": {
+          "type": "boolean"
+        },
+        "sortOrder": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "slug",
+        "city",
+        "navLabel",
+        "title",
+        "category",
+        "seasonLabel",
+        "subtitle",
+        "venueName",
+        "venueAddress",
+        "dayOfWeek",
+        "timeRange",
+        "scheduleSummary",
+        "dayAndTime",
+        "durationNote",
+        "startDate",
+        "availability",
+        "availabilityLabel",
+        "capacity",
+        "priceCzk",
+        "priceLabel",
+        "priceAmount",
+        "bankAccount",
+        "bankNote",
+        "qrImage",
+        "heroImage",
+        "registrationUrl",
+        "capacityWarning",
+        "isPublished",
+        "sortOrder",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Enrollment": {
+      "title": "Enrollment",
+      "description": "Course enrollment linking a registered user to a course with admin-managed payment status.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "courseId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "courseTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "courseCity": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "courseSchedule": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "priceCzk": {
+          "type": "number"
+        },
+        "userFirstName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "userLastName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "userEmail": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "userPhone": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 40
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "waitlist", "cancelled"]
+        },
+        "paymentStatus": {
+          "type": "string",
+          "enum": ["unpaid", "paid"]
+        },
+        "note": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 400
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "courseId",
+        "courseTitle",
+        "courseCity",
+        "courseSchedule",
+        "priceCzk",
+        "userFirstName",
+        "userLastName",
+        "userEmail",
+        "userPhone",
+        "status",
+        "paymentStatus",
+        "note",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profiles (PII isolated to owner and admin)."
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Trusted administrator allowlist documents keyed by Auth UID."
+    },
+    "/courses/{courseId}": {
+      "schema": { "$ref": "#/entities/Course" },
+      "description": "Published dance courses and special events editable by administrators."
+    },
+    "/enrollments/{enrollmentId}": {
+      "schema": { "$ref": "#/entities/Enrollment" },
+      "description": "User course enrollments and payment status tracked by administrators."
+    }
+  }
+}

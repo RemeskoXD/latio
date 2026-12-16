@@ -1,0 +1,273 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Primitive Helpers ---
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isBootstrappedAdmin() {
+      return isVerifiedUser() && request.auth.token.email == 'ludvikremesekwork@gmail.com';
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && (
+        isBootstrappedAdmin() ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    // --- Validation Blueprints (Anti-Update-Gap) ---
+    function isValidUserProfile(data, expectedUid) {
+      return data.keys().hasAll([
+          'uid', 'firstName', 'lastName', 'email', 'phone', 'role', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid', 'firstName', 'lastName', 'email', 'phone', 'role', 'createdAt', 'updatedAt'
+        ])
+        && data.uid is string && data.uid == expectedUid && isValidId(data.uid)
+        && data.firstName is string && data.firstName.size() >= 1 && data.firstName.size() <= 80
+        && data.lastName is string && data.lastName.size() >= 1 && data.lastName.size() <= 80
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 160
+        && data.phone is string && data.phone.size() >= 5 && data.phone.size() <= 40
+        && data.role is string && data.role in ['user', 'admin']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidAdminRecord(data, expectedUid) {
+      return data.keys().hasAll(['uid', 'email', 'createdAt'])
+        && data.keys().hasOnly(['uid', 'email', 'createdAt'])
+        && data.uid is string && data.uid == expectedUid && isValidId(data.uid)
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 160
+        && data.createdAt is timestamp;
+    }
+
+    function isValidCourse(data, expectedId) {
+      return data.keys().hasAll([
+          'id', 'slug', 'city', 'navLabel', 'title', 'category', 'seasonLabel',
+          'subtitle', 'venueName', 'venueAddress', 'dayOfWeek', 'timeRange',
+          'scheduleSummary', 'dayAndTime', 'durationNote', 'startDate',
+          'availability', 'availabilityLabel', 'capacity', 'priceCzk',
+          'priceLabel', 'priceAmount', 'bankAccount', 'bankNote',
+          'qrImage', 'heroImage', 'registrationUrl', 'capacityWarning',
+          'isPublished', 'sortOrder', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'slug', 'city', 'navLabel', 'title', 'category', 'seasonLabel',
+          'subtitle', 'venueName', 'venueAddress', 'dayOfWeek', 'timeRange',
+          'scheduleSummary', 'dayAndTime', 'durationNote', 'startDate',
+          'availability', 'availabilityLabel', 'capacity', 'priceCzk',
+          'priceLabel', 'priceAmount', 'bankAccount', 'bankNote',
+          'qrImage', 'heroImage', 'registrationUrl', 'capacityWarning',
+          'isPublished', 'sortOrder', 'createdAt', 'updatedAt'
+        ])
+        && data.id is string && data.id == expectedId && isValidId(data.id)
+        && data.slug is string && data.slug.size() >= 2 && data.slug.size() <= 128
+        && data.city is string && data.city.size() >= 1 && data.city.size() <= 80
+        && data.navLabel is string && data.navLabel.size() >= 1 && data.navLabel.size() <= 60
+        && data.title is string && data.title.size() >= 2 && data.title.size() <= 140
+        && data.category is string && data.category in ['kurz', 'special']
+        && data.seasonLabel is string && data.seasonLabel.size() >= 1 && data.seasonLabel.size() <= 80
+        && data.subtitle is string && data.subtitle.size() >= 1 && data.subtitle.size() <= 1000
+        && data.venueName is string && data.venueName.size() >= 1 && data.venueName.size() <= 140
+        && data.venueAddress is string && data.venueAddress.size() >= 1 && data.venueAddress.size() <= 220
+        && data.dayOfWeek is string && data.dayOfWeek.size() >= 1 && data.dayOfWeek.size() <= 40
+        && data.timeRange is string && data.timeRange.size() >= 1 && data.timeRange.size() <= 40
+        && data.scheduleSummary is string && data.scheduleSummary.size() >= 1 && data.scheduleSummary.size() <= 120
+        && data.dayAndTime is string && data.dayAndTime.size() >= 1 && data.dayAndTime.size() <= 120
+        && data.durationNote is string && data.durationNote.size() >= 1 && data.durationNote.size() <= 120
+        && data.startDate is string && data.startDate.size() >= 1 && data.startDate.size() <= 80
+        && data.availability is string && data.availability in ['few-spots', 'open', 'full', 'archive']
+        && data.availabilityLabel is string && data.availabilityLabel.size() >= 1 && data.availabilityLabel.size() <= 80
+        && data.capacity is number && data.capacity >= 1 && data.capacity <= 500
+        && data.priceCzk is number && data.priceCzk >= 0 && data.priceCzk <= 50000
+        && data.priceLabel is string && data.priceLabel.size() >= 1 && data.priceLabel.size() <= 120
+        && data.priceAmount is string && data.priceAmount.size() >= 1 && data.priceAmount.size() <= 40
+        && data.bankAccount is string && data.bankAccount.size() <= 60
+        && data.bankNote is string && data.bankNote.size() <= 500
+        && data.qrImage is string && data.qrImage.size() <= 300
+        && data.heroImage is string && data.heroImage.size() <= 300
+        && data.registrationUrl is string && data.registrationUrl.size() <= 400
+        && data.capacityWarning is string && data.capacityWarning.size() <= 300
+        && data.isPublished is bool
+        && data.sortOrder is number && data.sortOrder >= 0 && data.sortOrder <= 1000
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidEnrollment(data) {
+      return data.keys().hasAll([
+          'userId', 'courseId', 'courseTitle', 'courseCity', 'courseSchedule',
+          'priceCzk', 'userFirstName', 'userLastName', 'userEmail', 'userPhone',
+          'status', 'paymentStatus', 'note', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'userId', 'courseId', 'courseTitle', 'courseCity', 'courseSchedule',
+          'priceCzk', 'userFirstName', 'userLastName', 'userEmail', 'userPhone',
+          'status', 'paymentStatus', 'note', 'createdAt', 'updatedAt'
+        ])
+        && data.userId is string && isValidId(data.userId)
+        && data.courseId is string && isValidId(data.courseId)
+        && data.courseTitle is string && data.courseTitle.size() >= 1 && data.courseTitle.size() <= 140
+        && data.courseCity is string && data.courseCity.size() >= 1 && data.courseCity.size() <= 80
+        && data.courseSchedule is string && data.courseSchedule.size() >= 1 && data.courseSchedule.size() <= 120
+        && data.priceCzk is number && data.priceCzk >= 0 && data.priceCzk <= 50000
+        && data.userFirstName is string && data.userFirstName.size() >= 1 && data.userFirstName.size() <= 80
+        && data.userLastName is string && data.userLastName.size() >= 1 && data.userLastName.size() <= 80
+        && data.userEmail is string && data.userEmail.size() >= 3 && data.userEmail.size() <= 160
+        && data.userPhone is string && data.userPhone.size() >= 5 && data.userPhone.size() <= 40
+        && data.status is string && data.status in ['active', 'waitlist', 'cancelled']
+        && data.paymentStatus is string && data.paymentStatus in ['unpaid', 'paid']
+        && data.note is string && data.note.size() <= 400
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // --- Collection: /users/{userId} (PII strictly isolated) ---
+    match /users/{userId} {
+      allow get: if isVerifiedUser() && isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin();
+
+      allow create: if isVerifiedUser()
+        && isValidId(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && (
+          (isOwner(userId) && incoming().role == 'user') ||
+          isAdmin()
+        );
+
+      allow update: if isVerifiedUser()
+        && isValidId(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() ||
+          (
+            isOwner(userId)
+            && incoming().role == existing().role
+            && incoming().diff(existing()).affectedKeys().hasOnly(['firstName', 'lastName', 'phone', 'updatedAt'])
+          )
+        );
+
+      allow delete: if isAdmin() && isValidId(userId);
+    }
+
+    // --- Collection: /admins/{adminUid} ---
+    match /admins/{adminUid} {
+      allow get: if isVerifiedUser() && isValidId(adminUid) && (isOwner(adminUid) || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isAdmin()
+        && isValidId(adminUid)
+        && isValidAdminRecord(incoming(), adminUid)
+        && incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if isAdmin() && isValidId(adminUid);
+    }
+
+    // --- Collection: /courses/{courseId} (Public catalog, Admin-managed) ---
+    match /courses/{courseId} {
+      allow get: if isValidId(courseId) && (existing().isPublished == true || isAdmin());
+      allow list: if resource.data.isPublished == true || isAdmin();
+
+      allow create: if isAdmin()
+        && isValidId(courseId)
+        && isValidCourse(incoming(), courseId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isAdmin()
+        && isValidId(courseId)
+        && isValidCourse(incoming(), courseId)
+        && incoming().id == existing().id
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time;
+
+      allow delete: if isAdmin() && isValidId(courseId);
+    }
+
+    // --- Collection: /enrollments/{enrollmentId} (PII & payment guarded) ---
+    match /enrollments/{enrollmentId} {
+      allow get: if isVerifiedUser()
+        && isValidId(enrollmentId)
+        && (existing().userId == request.auth.uid || isAdmin());
+
+      allow list: if isVerifiedUser()
+        && (resource.data.userId == request.auth.uid || isAdmin());
+
+      allow create: if isVerifiedUser()
+        && isValidId(enrollmentId)
+        && isValidEnrollment(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && (
+          exists(/databases/$(database)/documents/courses/$(incoming().courseId)) ||
+          incoming().courseId in [
+            'latino-ladies-olomouc',
+            'latino-ladies-urcice',
+            'latino-ladies-prostejov',
+            'latino-ladies-vyskov',
+            'latino-ladies-prerov',
+            'tanecniodpolednepv',
+            'tanecnilekcezdarma'
+          ]
+        )
+        && (
+          (
+            incoming().userId == request.auth.uid
+            && incoming().paymentStatus == 'unpaid'
+            && incoming().status in ['active', 'waitlist']
+          ) ||
+          isAdmin()
+        );
+
+      allow update: if isVerifiedUser()
+        && isValidId(enrollmentId)
+        && isValidEnrollment(incoming())
+        && incoming().userId == existing().userId
+        && incoming().courseId == existing().courseId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() ||
+          (
+            existing().userId == request.auth.uid
+            && existing().status != 'cancelled'
+            && incoming().status == 'cancelled'
+            && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt'])
+          )
+        );
+
+      allow delete: if isAdmin() && isValidId(enrollmentId);
+    }
+  }
+}

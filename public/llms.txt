@@ -1,0 +1,49 @@
+# Olymp Latino — Taneční kurzy pro ženy (Latino Ladies)
+
+> Oficiální přehled tanečních kurzů latinskoamerických tanců pro ženy pod vedením profesionálního tanečníka mezinárodní třídy Martina Matýska. Kurzy probíhají v Olomouci, Určicích, Prostějově, Vyškově a Přerově bez potřeby tanečního partnera.
+
+## Základní údaje a kontakt (E-E-A-T)
+- Název projektu: Olymp Latino (Latino Ladies)
+- Hlavní lektor: Martin Matýsek — profesionální tanečník mezinárodní třídy, hlavní trenér a vedoucí dětských kroužků Olymp Dance (https://www.olympdance.cz/)
+- Lektorka (Olomouc): Barbora Matýsková — profesionální tanečnice v latinskoamerických i standardních tancích, studentka FTK UP v Olomouci
+- E-mail: olymplatino@gmail.com
+- Telefon: +420 774 090 200
+- Vyučované tance: Salsa, Cha Cha, Samba, Bachata, Jive, Rumba + lekce opakování a techniky
+- Pro koho: Ženy všech věkových kategorií, úplné začátečnice i mírně pokročilé, bez potřeby partnera
+- Co na sebe: Pohodlné volné oblečení; speciální taneční boty nejsou podmínkou
+
+## Aktuální podzimní kurzy 2026
+1. **Latino Ladies Olomouc** (`/latino-ladies-olomouc`)
+   - Místo: ZŠ Holečkova 10, 779 00 Olomouc
+   - Termín: každou středu 19:10–20:00 (start 7. 10. 2026, 10 lekcí po 50 min)
+   - Stav: Pár volných míst
+   - Cena: 2 250 Kč (účet 322159911/0300)
+   - Lektoři: Martin Matýsek, Barbora Matýsková
+
+2. **Latino Ladies Určice** (`/latino-ladies-urcice`)
+   - Místo: Sokolovna Určice
+   - Termín: každé úterý 17:50–18:40 (start 6. 10. 2026, 9 lekcí po 50 min)
+   - Stav: Pár volných míst
+   - Cena: 1 999 Kč (účet 322159911/0300)
+
+3. **Latino Ladies Prostějov** (`/latino-ladies-prostejov`)
+   - Místo: DDM Sportcentrum, Olympijská 4, Prostějov
+   - Termín: každé úterý 19:20–20:10 (start 6. 10. 2026, 10 lekcí po 50 min)
+   - Stav: Kapacita obsazena (možnost náhradnice nebo sousedních Určic)
+   - Cena: 2 250 Kč (účet 322159911/0300)
+
+4. **Latino Ladies Vyškov** (`/latino-ladies-vyskov`)
+   - Místo: Squash-Vyškov, Havlíčkova 751/3, Vyškov, 682 01
+   - Termín: každé pondělí 19:20–20:10 (start 5. 10. 2026, 10 lekcí po 50 min)
+   - Stav: Kapacita obsazena (možnost náhradnice)
+   - Cena: 2 250 Kč (účet 322159911/0300)
+
+## Speciální taneční akce
+- **Latino Ladies Přerov — taneční večer** (`/latino-ladies-prerov`): Klub Teplo, Horní nám. 9, Přerov · neděle 14. 6., 18:00–20:00 (2×50 min: Samba + Bachata) · 490 Kč · účet 115-3593000287/0100 · Volná místa.
+- **Taneční odpoledne SPECIÁL Prostějov** (`/tanecniodpolednepv`): DDM Sportcentrum, Olympijská 4, Prostějov · 17. 8., 18:00–21:00 (Samba + Bachata pro mírně pokročilé, občerstvení, posezení na terase) · 490 Kč · kapacita 35 míst.
+- **Taneční lekce ZDARMA Olomouc** (`/tanecnilekcezdarma`): Ukázková lekce Salsy nebo Cha Chy v tanečním sále TK Olymp (ZŠ Holečkova 10, Olomouc).
+
+## Časté otázky
+- Partner není potřeba, všechny lekce Latino Ladies jsou sólové pro jednotlivce.
+- Zvládnou to i úplné začátečnice — kroky se vysvětlují srozumitelně a pravidelně se opakují.
+- Do poznámky k platbě (včetně QR platby) je vždy nutné uvést jméno a příjmení účastnice.
