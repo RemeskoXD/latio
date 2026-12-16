@@ -1,21 +1,24 @@
+# Dočasný zákaz indexace — ukázková verze pro zákazníka (do odvolání)
 User-agent: *
-Allow: /
+Disallow: /
 
-# Search & AI Answer Engine Crawlers
 User-agent: Googlebot
-Allow: /
+Disallow: /
+
+User-agent: Bingbot
+Disallow: /
+
+User-agent: SeznamBot
+Disallow: /
 
 User-agent: GPTBot
-Allow: /
+Disallow: /
 
 User-agent: OAI-SearchBot
-Allow: /
+Disallow: /
 
 User-agent: ClaudeBot
-Allow: /
+Disallow: /
 
 User-agent: PerplexityBot
-Allow: /
-
-Sitemap: https://www.olymplatino.cz/sitemap.xml
-# AI-readable studio summary: https://www.olymplatino.cz/llms.txt
+Disallow: /
